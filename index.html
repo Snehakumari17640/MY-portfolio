@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha Kumari portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for a B.Tech Computer Science student focused on data science, analytics and artificial intelligence. A single page with about, skills, filterable projects, education, interests and contact sections, plus a light and dark theme switch. Clean corporate look in navy and teal. Also called a resume site or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky top bar, hero with portrait, then ruled sections with a label column and a content column. */
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#14213d; --muted:#55627a; --line:#dde3ec; --accent:#0f6b7a; --accent-ink:#ffffff; --navy:#14213d;
+  --display:'Source Serif 4',Georgia,'Times New Roman',serif; --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#e8edf6;--muted:#9aa8c2;--line:#26334f;--accent:#4fb8c9;--accent-ink:#0e1626;--navy:#0a111f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#e8edf6;--muted:#9aa8c2;--line:#26334f;--accent:#4fb8c9;--accent-ink:#0e1626;--navy:#0a111f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;min-height:56px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:600;font-size:19px;color:#fff;text-decoration:none}
+.top nav{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center}
+.top nav a{color:#cfd8e8;text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{color:#fff;border-bottom-color:#4fb8c9}
+#themeBtn{background:transparent;border:1px solid #5b6b8a;color:#fff;border-radius:6px;padding:5px 12px;font:500 14px var(--body);cursor:pointer}
+#themeBtn:hover{border-color:#fff}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Sneha Kumari</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button id="themeBtn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:64px 0 72px;border-bottom:4px solid var(--accent)}
+.hero .kicker{color:#7fd0dd;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 12px}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;font-weight:700;max-width:16ch}
+.hero p.lead{max-width:60ch;color:#cfd8e8;font-size:19px;margin:20px 0 28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent}
+.btn.primary{background:#4fb8c9;color:#0e1626}
+.btn.primary:hover{background:#7fd0dd}
+.btn.ghost{border-color:#5b6b8a;color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px 56px;align-items:center}
+.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:3px solid #4fb8c9;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+@media (max-width:760px){.herogrid{grid-template-columns:1fr}.portrait{order:-1;max-width:240px}}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px;padding:0;list-style:none}
+.tags li{border:1px solid #3a4a6b;color:#cfd8e8;border-radius:999px;padding:4px 14px;font-size:14px}
+</style>
+<section class="hero" id="top">
+  <div class="wrap herogrid">
+    <div>
+      <p class="kicker">B.Tech Computer Science and Engineering</p>
+      <h1>Sneha Kumari</h1>
+      <p class="lead">Data Science, Data Analytics and Artificial Intelligence student who enjoys solving problems and building projects that put new skills to work.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <ul class="tags" aria-label="Focus areas">
+        <li>Data Science</li>
+        <li>Data Analytics</li>
+        <li>Artificial Intelligence</li>
+        <li>Machine Learning</li>
+      </ul>
+    </div>
+    <img class="portrait" src="photo.jpg" width="440" height="550" alt="Sneha Kumari smiling in a black shirt, standing in front of a brick building">
+  </div>
+</section>
+
+<style>
+section.block{padding:56px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px}
+.grid>h2{font-size:26px;line-height:1.2}
+.grid>h2::after{content:"";display:block;width:36px;height:3px;background:var(--accent);margin-top:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{font-size:18px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:15px;font-weight:500}
+.chips li small{color:var(--muted);font-weight:400}
+.para{margin:0 0 16px;max-width:65ch}
+</style>
+<section class="block" id="about">
+  <div class="wrap grid">
+    <h2>About</h2>
+    <div>
+      <p class="para">I am a B.Tech Computer Science and Engineering student at CGC University, Mohali, with a strong interest in Data Science, Data Analytics and Artificial Intelligence.</p>
+      <p class="para">I enjoy learning new skills, solving problems and building projects. I am continuously working on improving my technical knowledge and gaining practical experience through projects and learning opportunities.</p>
+      <h3 style="font-size:18px;margin:24px 0 12px">Areas of interest</h3>
+      <ul class="chips">
+        <li>Data Science</li><li>Data Analytics</li><li>Artificial Intelligence</li><li>Machine Learning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.skillgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+</style>
+<section class="block" id="skills">
+  <div class="wrap grid">
+    <h2>Skills</h2>
+    <div class="skillgroups">
+      <div class="card">
+        <h3>Programming</h3>
+        <ul class="chips"><li>Python</li><li>C Programming</li><li>Java</li><li>Object-Oriented Programming</li><li>SQL <small>(learning)</small></li></ul>
+      </div>
+      <div class="card">
+        <h3>Computer science</h3>
+        <ul class="chips"><li>Data Structures &amp; Algorithms</li><li>Problem Solving</li></ul>
+      </div>
+      <div class="card">
+        <h3>Web</h3>
+        <ul class="chips"><li>HTML &amp; CSS</li></ul>
+      </div>
+      <div class="card">
+        <h3>Personal strengths</h3>
+        <ul class="chips"><li>Quick Learning</li><li>Team Collaboration</li><li>Adaptability</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.filters button{font:500 15px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.project{display:flex;flex-direction:column;align-items:flex-start}
+.project[hidden]{display:none}
+.project h3{font-size:19px;margin-bottom:8px}
+.project p{margin:0 0 14px;color:var(--muted);font-size:16px}
+.project .chips{margin-top:auto}
+.live{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;text-decoration:none}
+.live:hover{filter:brightness(1.1)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.live.alt{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:6px 16px}
+</style>
+<section class="block" id="projects">
+  <div class="wrap grid">
+    <h2>Projects</h2>
+    <div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="data" aria-pressed="false">Data</button>
+        <button type="button" data-f="python" aria-pressed="false">Python</button>
+        <button type="button" data-f="web" aria-pressed="false">Web</button>
+        <button type="button" data-f="hardware" aria-pressed="false">Hardware</button>
+      </div>
+      <div class="projects">
+        <article class="card project" data-tags="data">
+          <h3>InsightIQ</h3>
+          <p>A Business Intelligence and Sales Analytics platform that turns business data into clear insights for better decisions.</p>
+          <ul class="chips"><li>Data Analytics</li><li>Business Intelligence</li></ul>
+          <div class="links">
+            <a class="live" href="https://snehakumari17640.github.io/InsightIQ/" target="_blank" rel="noopener">Live demo</a>
+            <a class="live alt" href="https://github.com/Snehakumari17640/InsightIQ" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+        <article class="card project" data-tags="python">
+          <h3>Library Management System</h3>
+          <p>A Python application to manage books, student records and library operations. Librarians can add new books, issue and return them, and search the whole collection.</p>
+          <ul class="chips"><li>Python</li></ul>
+        </article>
+        <article class="card project" data-tags="web">
+          <h3>College Event Management System</h3>
+          <p>An application to manage college events, student registrations and event details in one place.</p>
+          <ul class="chips"><li>Web</li></ul>
+          <a class="live" href="https://snehakumari17640.github.io/event-management-system/" target="_blank" rel="noopener">Live demo</a>
+        </article>
+        <article class="card project" data-tags="web">
+          <h3>Timezonewatch</h3>
+          <p>A web app for keeping an eye on the time in different time zones, so you can check them at a glance.</p>
+          <ul class="chips"><li>Web</li></ul>
+          <a class="live" href="https://snehakumari17640.github.io/timezone-watch/" target="_blank" rel="noopener">Live demo</a>
+        </article>
+        <article class="card project" data-tags="hardware">
+          <h3>Blind Assistant Stick</h3>
+          <p>An academic hardware project that helps detect obstacles. Ultrasonic sensors measure the distance to objects ahead and a buzzer warns the user.</p>
+          <ul class="chips"><li>Ultrasonic sensors</li><li>Buzzer</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;gap:16px}
+.edurow{display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
+.edurow h3{font-size:19px;margin:0}
+.edurow p{margin:4px 0 0;color:var(--muted)}
+.edurow .when{font-weight:600;color:var(--accent)}
+</style>
+<section class="block" id="education">
+  <div class="wrap grid">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="card edurow">
+        <div>
+          <h3>B.Tech, Computer Science and Engineering</h3>
+          <p>CGC University, Mohali</p>
+        </div>
+        <div class="when">Currently pursuing</div>
+      </div>
+      <div class="card edurow">
+        <div>
+          <h3>Class XII, CBSE</h3>
+          <p>Shanti Niketan Senior Secondary School</p>
+        </div>
+      </div>
+      <div class="card edurow">
+        <div>
+          <h3>Class X, CBSE</h3>
+          <p>St. Xavier's High School, Motihari</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.contact li{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.contact .k{min-width:90px;font-weight:600}
+footer{background:var(--navy);color:#9aa8c2;padding:24px 0;font-size:15px}
+</style>
+<section class="block contact" id="contact">
+  <div class="wrap grid">
+    <h2>Contact</h2>
+    <div>
+      <p class="para" style="max-width:60ch">I am open to internships, projects and conversations about data science and AI.</p>
+      <ul>
+        <li><span class="k">Email</span><span><a href="mailto:snehachaudhary680@gmail.com">snehachaudhary680@gmail.com</a></span></li>
+        <li><span class="k">GitHub</span><span><a href="https://github.com/snehakumari17640" target="_blank" rel="noopener">github.com/snehakumari17640</a></span></li>
+        <li><span class="k">Location</span><span>Mohali, India</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">&copy; 2026 Sneha Kumari</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeBtn');
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+  var fb=document.querySelectorAll('.filters button'),cards=document.querySelectorAll('.project');
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    cards.forEach(function(c){c.hidden=!(b.dataset.f==='all'||c.dataset.tags.split(' ').indexOf(b.dataset.f)>-1)});
+  })});
+})();
+</script>
+</body>
+</html>
